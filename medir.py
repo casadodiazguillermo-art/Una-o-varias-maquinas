@@ -1,8 +1,8 @@
-"""Experimento real: repartir un trabajo entre varios procesos y medir cuanto mejora.
+"""Experimento real: repartir un trabajo entre varios procesos y medir cuánto mejora.
 
-Cada proceso hace de "maquina". El trabajo son trozos de datos que hay que
+Cada proceso hace de "máquina". El trabajo son trozos de datos que hay que
 procesar (calcular su resumen SHA-256). Una parte del trabajo se hace a
-proposito en un solo proceso, para ver la ley de Amdahl con datos medidos.
+propósito en un solo proceso, para ver la ley de Amdahl con datos medidos.
 
 Uso:
     python medir.py                 # 1, 2 y 4 procesos, 10 % fijo
@@ -18,7 +18,7 @@ import time
 from multiprocessing import Pool
 
 TAMANO_TROZO = 8 * 1024 * 1024  # 8 MB por trozo
-VUELTAS = 25                     # cuantas veces se procesa cada trozo
+VUELTAS = 25                     # cuántas veces se procesa cada trozo
 
 
 def procesar_trozo(semilla: int) -> str:
@@ -49,10 +49,10 @@ def main(argv=None) -> None:
     p.add_argument("--fija", type=float, default=0.10, help="parte que no se reparte (0.10)")
     a = p.parse_args(argv)
 
-    print(f"Nucleos en este ordenador: {os.cpu_count()}")
+    print(f"Núcleos en este ordenador: {os.cpu_count()}")
     print(f"Trabajo: {a.trozos} trozos de {TAMANO_TROZO // 2**20} MB; "
           f"{round(a.trozos * a.fija)} se hacen en un solo proceso ({a.fija:.0%})\n")
-    print(f"{'Procesos':>8}  {'Segundos':>9}  {'Mejora medida':>13}  {'Mejora teorica (Amdahl)':>24}")
+    print(f"{'Procesos':>8}  {'Segundos':>9}  {'Mejora medida':>13}  {'Mejora teórica (Amdahl)':>24}")
 
     base = None
     for n in a.procesos:
@@ -61,8 +61,8 @@ def main(argv=None) -> None:
         teorica = 1 / (a.fija + (1 - a.fija) / n)
         print(f"{n:>8}  {seg:>9.2f}  {base / seg:>12.2f}x  {teorica:>23.2f}x")
 
-    print("\nLa mejora medida suele quedar algo por debajo de la teorica: arrancar procesos y")
-    print("repartirles el trabajo tambien cuesta. Es el 'precio de repartir' del examen.")
+    print("\nLa mejora medida suele quedar algo por debajo de la teórica: arrancar procesos y")
+    print("repartirles el trabajo también cuesta. Es el 'precio de repartir' del examen.")
 
 
 if __name__ == "__main__":  # obligatorio en Windows para usar multiprocessing

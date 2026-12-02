@@ -1,4 +1,4 @@
-"""Pruebas con los numeros del Problema 3 del examen (12 TB, 8 h, 200 MB/s)."""
+"""Pruebas con los números del Problema 3 del examen (12 TB, 8 h, 200 MB/s)."""
 
 import sys
 import unittest
@@ -38,7 +38,7 @@ class Amdahl(unittest.TestCase):
         self.assertEqual(tiempos.maquinas_minimas(12, 200, 8, 0.10), 3)
 
     def test_si_la_parte_fija_no_cabe_no_hay_solucion(self):
-        # 50 % de 16,7 h = 8,3 h fijas: no cabe en 8 h con ninguna cantidad de maquinas
+        # 50 % de 16,7 h = 8,3 h fijas: no cabe en 8 h con ninguna cantidad de máquinas
         self.assertIsNone(tiempos.maquinas_minimas(12, 200, 8, 0.50, tope=200))
 
 

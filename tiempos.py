@@ -1,16 +1,16 @@
-"""Una maquina o varias? Cuanto se tarda en leer unos datos y si cabe en la noche.
+"""¿Una máquina o varias? Cuánto se tarda en leer unos datos y si cabe en la noche.
 
-Responde al Problema 3 del examen: 12 TB, ventana de 8 horas, 200 MB/s por maquina.
+Responde al Problema 3 del examen: 12 TB, ventana de 8 horas, 200 MB/s por máquina.
 
-  tiempo con n maquinas = T1 x f  +  T1 x (1 - f) / n
+  tiempo con n máquinas = T1 x f  +  T1 x (1 - f) / n
 
-  T1 = lo que tarda una sola maquina
-  f  = parte del trabajo que NO se puede repartir (la hace una sola maquina)
+  T1 = lo que tarda una sola máquina
+  f  = parte del trabajo que NO se puede repartir (la hace una sola máquina)
 
 Uso:
     python tiempos.py                          # los datos del examen
     python tiempos.py --tb 30 --ventana 6 --fija 0.2
-    python tiempos.py --grafica grafica.svg    # ademas dibuja la grafica
+    python tiempos.py --grafica grafica.svg    # además dibuja la gráfica
 """
 
 import argparse
@@ -22,7 +22,7 @@ SEGUNDOS_POR_HORA = 3_600
 def horas_lectura(tb: float, mb_s: float, maquinas: int = 1, parte_fija: float = 0.0) -> float:
     """Horas que se tarda en leer `tb` con `maquinas` iguales."""
     if mb_s <= 0 or maquinas < 1:
-        raise ValueError("Hace falta velocidad > 0 y al menos 1 maquina")
+        raise ValueError("Hace falta velocidad > 0 y al menos 1 máquina")
     if not 0 <= parte_fija <= 1:
         raise ValueError("La parte fija va de 0 a 1 (por ejemplo 0.10 = 10 %)")
     una = tb * MB_POR_TB / mb_s / SEGUNDOS_POR_HORA
@@ -35,12 +35,12 @@ def tb_por_ventana(horas: float, mb_s: float, maquinas: int = 1) -> float:
 
 
 def aceleracion(maquinas: int, parte_fija: float = 0.0) -> float:
-    """Cuantas veces mas rapido que una sola maquina (ley de Amdahl)."""
+    """Cuántas veces más rápido que una sola máquina (ley de Amdahl)."""
     return 1 / (parte_fija + (1 - parte_fija) / maquinas)
 
 
 def maquinas_minimas(tb, mb_s, ventana_h, parte_fija=0.0, tope=10_000):
-    """La menor cantidad de maquinas con la que cabe en la ventana, o None si no hay forma."""
+    """La menor cantidad de máquinas con la que cabe en la ventana, o None si no hay forma."""
     for n in range(1, tope + 1):
         if horas_lectura(tb, mb_s, n, parte_fija) <= ventana_h:
             return n
@@ -48,8 +48,8 @@ def maquinas_minimas(tb, mb_s, ventana_h, parte_fija=0.0, tope=10_000):
 
 
 def _num(x: float, dec: int = 1) -> str:
-    """Formato espanol: 16.666 -> '16,7'; 60000 -> '60.000'."""
-    if abs(x - round(x)) < 1e-9:  # 15.000000000000002 tambien es 15
+    """Formato español: 16.666 -> '16,7'; 60000 -> '60.000'."""
+    if abs(x - round(x)) < 1e-9:  # 15.000000000000002 también es 15
         return f"{round(x):,}".replace(",", ".")
     entero, d = f"{x:,.{dec}f}".split(".")
     return entero.replace(",", ".") + "," + d
@@ -72,44 +72,44 @@ def informe(tb, mb_s, ventana, maquinas, fija) -> str:
     pct = _num(fija * 100)
 
     lineas = [
-        f"{_num(tb)} TB, ventana de {_num(ventana)} h, {_num(mb_s)} MB/s por maquina",
+        f"{_num(tb)} TB, ventana de {_num(ventana)} h, {_num(mb_s)} MB/s por máquina",
         "",
-        "a) Una sola maquina:",
+        "a) Una sola máquina:",
         f"   {_num(tb)} TB = {_num(mb)} MB",
         f"   {_num(mb)} / {_num(mb_s)} = {_num(seg)} s",
         f"   {_num(seg)} / 3.600 = {_num(t1)} h -> {_cabe(t1, ventana)}",
         "",
-        "b) Lo maximo que lee una maquina en la ventana:",
+        "b) Lo máximo que lee una máquina en la ventana:",
         f"   {_num(ventana)} h x 3.600 = {_num(seg_v)} s",
         f"   {_num(mb_s)} x {_num(seg_v)} = {_num(mb_s * seg_v)} MB"
         f" = {_num(tb_por_ventana(ventana, mb_s), 2)} TB",
         "",
-        f"c) Con {maquinas} maquinas:",
+        f"c) Con {maquinas} máquinas:",
         f"   Todo repartible: {_num(t1)} / {maquinas} = {_num(tn)} h -> {_cabe(tn, ventana)}",
         f"   Con un {pct} % que no se reparte:",
         f"     parte fija: {_num(t1)} x {_num(fija, 2)} = {_num(parte_f, 2)} h",
         f"     parte repartida: {_num(parte_r, 2)} / {maquinas} = {_num(parte_r / maquinas, 2)} h",
         f"     total: {_num(parte_f, 2)} + {_num(parte_r / maquinas, 2)} = {_num(tnf)} h"
         f" -> {_cabe(tnf, ventana)}",
-        f"   Va {_num(aceleracion(maquinas, fija))} veces mas rapido, no {maquinas}:"
+        f"   Va {_num(aceleracion(maquinas, fija))} veces más rápido, no {maquinas}:"
         " la parte fija frena la mejora (ley de Amdahl).",
         "",
     ]
     minimo = maquinas_minimas(tb, mb_s, ventana, fija)
-    lineas.append(f"Maquinas minimas para caber en {_num(ventana)} h con un {pct} % fijo: "
+    lineas.append(f"Máquinas mínimas para caber en {_num(ventana)} h con un {pct} % fijo: "
                   + (str(minimo) if minimo else "ninguna, la parte fija sola ya no cabe"))
-    lineas += ["", f"{'Maquinas':>8}  {'Todo repartible':>16}  {pct + ' % fijo':>12}  {'Aceleracion':>11}"]
+    lineas += ["", f"{'Máquinas':>8}  {'Todo repartible':>16}  {pct + ' % fijo':>12}  {'Aceleración':>11}"]
     for n in (1, 2, 4, 8, 16, 32):
         lineas.append(f"{n:>8}  {_num(horas_lectura(tb, mb_s, n), 2) + ' h':>16}  "
                       f"{_num(horas_lectura(tb, mb_s, n, fija), 2) + ' h':>12}  "
                       f"{_num(aceleracion(n, fija), 2) + 'x':>11}")
-    lineas.append(f"Con infinitas maquinas nunca baja de {_num(t1 * fija, 2)} h (la parte fija).")
+    lineas.append(f"Con infinitas máquinas nunca baja de {_num(t1 * fija, 2)} h (la parte fija).")
     return "\n".join(lineas)
 
 
-# ------------------------------------------------------------------ grafica
+# ------------------------------------------------------------------ gráfica
 def grafica_svg(tb, mb_s, ventana, fija, max_maquinas=8) -> str:
-    """Grafica en SVG hecha a mano (sin librerias): horas segun el numero de maquinas."""
+    """Gráfica en SVG hecha a mano (sin librerías): horas según el número de máquinas."""
     ancho, alto, m = 640, 380, 60
     t1 = horas_lectura(tb, mb_s)
     ymax = max(t1, ventana) * 1.1
@@ -136,7 +136,7 @@ def grafica_svg(tb, mb_s, ventana, fija, max_maquinas=8) -> str:
         'font-family="sans-serif" font-size="13">',
         f'<rect width="{ancho}" height="{alto}" fill="white"/>',
         f'<text x="{ancho / 2}" y="28" text-anchor="middle" font-size="16" font-weight="bold">'
-        f'Horas para leer {_num(tb)} TB a {_num(mb_s)} MB/s por maquina</text>',
+        f'Horas para leer {_num(tb)} TB a {_num(mb_s)} MB/s por máquina</text>',
     ]
     paso = 2 if ymax <= 20 else 5
     h = 0
@@ -148,7 +148,7 @@ def grafica_svg(tb, mb_s, ventana, fija, max_maquinas=8) -> str:
         partes.append(f'<text x="{x(n):.1f}" y="{alto - m + 20}" text-anchor="middle" fill="#555">{n}</text>')
     lx = ancho - m - 230
     partes += [
-        f'<text x="{ancho / 2}" y="{alto - 14}" text-anchor="middle" fill="#333">Numero de maquinas</text>',
+        f'<text x="{ancho / 2}" y="{alto - 14}" text-anchor="middle" fill="#333">Número de máquinas</text>',
         f'<text x="18" y="{alto / 2}" text-anchor="middle" fill="#333" '
         f'transform="rotate(-90 18 {alto / 2})">Horas</text>',
         f'<line x1="{m}" x2="{ancho - m}" y1="{y(ventana):.1f}" y2="{y(ventana):.1f}" '
@@ -169,19 +169,19 @@ def grafica_svg(tb, mb_s, ventana, fija, max_maquinas=8) -> str:
 
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(description="Una maquina o varias?")
+    p = argparse.ArgumentParser(description="¿Una máquina o varias?")
     p.add_argument("--tb", type=float, default=12, help="TB a leer (12)")
-    p.add_argument("--velocidad", type=float, default=200, help="MB/s por maquina (200)")
+    p.add_argument("--velocidad", type=float, default=200, help="MB/s por máquina (200)")
     p.add_argument("--ventana", type=float, default=8, help="horas disponibles (8)")
-    p.add_argument("--maquinas", type=int, default=4, help="maquinas para el apartado c (4)")
+    p.add_argument("--maquinas", type=int, default=4, help="máquinas para el apartado c (4)")
     p.add_argument("--fija", type=float, default=0.10, help="parte que no se reparte, de 0 a 1 (0.10)")
-    p.add_argument("--grafica", metavar="FICHERO.svg", help="guardar una grafica en SVG")
+    p.add_argument("--grafica", metavar="FICHERO.svg", help="guardar una gráfica en SVG")
     a = p.parse_args(argv)
     print(informe(a.tb, a.velocidad, a.ventana, a.maquinas, a.fija))
     if a.grafica:
         with open(a.grafica, "w", encoding="utf-8") as f:
             f.write(grafica_svg(a.tb, a.velocidad, a.ventana, a.fija))
-        print(f"\nGrafica guardada en {a.grafica}")
+        print(f"\nGráfica guardada en {a.grafica}")
 
 
 if __name__ == "__main__":
