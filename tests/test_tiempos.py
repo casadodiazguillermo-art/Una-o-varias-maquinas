@@ -22,7 +22,7 @@ class Examen(unittest.TestCase):
         self.assertAlmostEqual(tiempos.horas_lectura(12, 200, 4), 4.17, places=2)
 
     def test_c_cuatro_maquinas_con_10_por_ciento_fijo(self):
-        # 1,67 h fijas + 15 h ÷ 4 = 3,75 h → 5,4 h
+        # 1,67 h fijas + 15 h / 4 = 3,75 h -> 5,4 h
         self.assertAlmostEqual(tiempos.horas_lectura(12, 200, 4, 0.10), 5.42, places=2)
 
 

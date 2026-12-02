@@ -2,7 +2,7 @@
 
 Responde al Problema 3 del examen: 12 TB, ventana de 8 horas, 200 MB/s por máquina.
 
-  tiempo con n máquinas = T1 × f  +  T1 × (1 − f) ÷ n
+  tiempo con n máquinas = T1 x f  +  T1 x (1 - f) / n
 
   T1 = lo que tarda una sola máquina
   f  = parte del trabajo que NO se puede repartir (la hace una sola máquina)
@@ -76,21 +76,21 @@ def informe(tb, mb_s, ventana, maquinas, fija) -> str:
         "",
         "a) Una sola máquina:",
         f"   {_num(tb)} TB = {_num(mb)} MB",
-        f"   {_num(mb)} ÷ {_num(mb_s)} = {_num(seg)} s",
-        f"   {_num(seg)} ÷ 3.600 = {_num(t1)} h → {_cabe(t1, ventana)}",
+        f"   {_num(mb)} / {_num(mb_s)} = {_num(seg)} s",
+        f"   {_num(seg)} / 3.600 = {_num(t1)} h -> {_cabe(t1, ventana)}",
         "",
         "b) Lo máximo que lee una máquina en la ventana:",
-        f"   {_num(ventana)} h × 3.600 = {_num(seg_v)} s",
-        f"   {_num(mb_s)} × {_num(seg_v)} = {_num(mb_s * seg_v)} MB"
+        f"   {_num(ventana)} h x 3.600 = {_num(seg_v)} s",
+        f"   {_num(mb_s)} x {_num(seg_v)} = {_num(mb_s * seg_v)} MB"
         f" = {_num(tb_por_ventana(ventana, mb_s), 2)} TB",
         "",
         f"c) Con {maquinas} máquinas:",
-        f"   Todo repartible: {_num(t1)} ÷ {maquinas} = {_num(tn)} h → {_cabe(tn, ventana)}",
+        f"   Todo repartible: {_num(t1)} / {maquinas} = {_num(tn)} h -> {_cabe(tn, ventana)}",
         f"   Con un {pct} % que no se reparte:",
-        f"     parte fija: {_num(t1)} × {_num(fija, 2)} = {_num(parte_f, 2)} h",
-        f"     parte repartida: {_num(parte_r, 2)} ÷ {maquinas} = {_num(parte_r / maquinas, 2)} h",
+        f"     parte fija: {_num(t1)} x {_num(fija, 2)} = {_num(parte_f, 2)} h",
+        f"     parte repartida: {_num(parte_r, 2)} / {maquinas} = {_num(parte_r / maquinas, 2)} h",
         f"     total: {_num(parte_f, 2)} + {_num(parte_r / maquinas, 2)} = {_num(tnf)} h"
-        f" → {_cabe(tnf, ventana)}",
+        f" -> {_cabe(tnf, ventana)}",
         f"   Va {_num(aceleracion(maquinas, fija))} veces más rápido, no {maquinas}:"
         " la parte fija frena la mejora (ley de Amdahl).",
         "",
