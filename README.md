@@ -1,11 +1,22 @@
 # una-o-varias-maquinas
 
+[![Pruebas](https://github.com/casadodiazguillermo-art/Una-o-varias-maquinas/actions/workflows/tests.yml/badge.svg)](https://github.com/casadodiazguillermo-art/Una-o-varias-maquinas/actions/workflows/tests.yml)
+
 Calculadora y experimento en Python para el **Problema 3: ¿Una máquina o varias?** del modelo de examen de *Herramientas de Almacenamiento Big Data* (2026-27).
 
 - **`tiempos.py`** hace las cuentas: cuánto se tarda en leer unos datos con 1 o con varias máquinas, si cabe en la ventana de la noche, cuántas máquinas hacen falta como mínimo y una gráfica en SVG.
 - **`medir.py`** lo comprueba de verdad: reparte un trabajo entre varios procesos del ordenador y mide cuánto mejora.
 
 ![Horas según el número de máquinas](grafica.svg)
+
+## Enunciado
+
+Una empresa guarda **12 TB**. Cada noche hay que leerlos enteros, y solo hay una ventana de **8 horas**. Una máquina lee a **200 MB/s**.
+
+- **a)** ¿Cuántas horas tarda una sola máquina? ¿Le da tiempo?
+- **b)** ¿Cuántos TB, como máximo, puede leer una máquina en una noche?
+- **c)** La empresa reparte los datos entre 4 máquinas iguales. ¿Cuántas horas tarda si todo el trabajo se puede repartir? ¿Y si un 10 % del trabajo no se puede repartir y lo hace una sola máquina?
+- **d)** Nombra un precio que se paga por repartir los datos entre varias máquinas.
 
 ## Un poco de teoría
 
@@ -21,7 +32,7 @@ tiempo con n máquinas = T1 x f  +  T1 x (1 - f) / n
 
 ## Cómo usarlo
 
-Necesitas Python 3.9 o superior. No hay que instalar nada más.
+Necesitas Python 3.10 o superior. No hay que instalar nada más.
 
 ```bash
 python tiempos.py
@@ -63,7 +74,7 @@ Máquinas mínimas para caber en 8 h con un 10 % fijo: 3
 
 ### El experimento real
 
-Ejemplo en un portátil de 8 núcleos (en tu ordenador los segundos serán otros):
+Ejemplo en un ordenador de 8 núcleos (en el tuyo los segundos serán otros):
 
 ```text
 Procesos   Segundos  Mejora medida   Mejora teórica (Amdahl)
@@ -72,7 +83,7 @@ Procesos   Segundos  Mejora medida   Mejora teórica (Amdahl)
        4       1.15          2.20x                     3.08x
 ```
 
-La mejora medida queda por debajo de la teórica porque arrancar procesos y repartirles el trabajo también cuesta. Es justo el precio de repartir del apartado d.
+La mejora medida queda por debajo de la teórica porque arrancar procesos y repartirles el trabajo también cuesta. Es justo el "precio de repartir" que pide el apartado d) del enunciado: más coordinación entre máquinas.
 
 ## Pruebas
 
@@ -80,19 +91,27 @@ La mejora medida queda por debajo de la teórica porque arrancar procesos y repa
 python -m unittest discover -s tests -v
 ```
 
+GitHub Actions las ejecuta automáticamente cada vez que se sube un cambio, con Python 3.10 y 3.13. La insignia de arriba muestra el resultado de la última ejecución.
+
 ## Estructura
 
 - `tiempos.py`: cuentas, informe y gráfica SVG.
 - `medir.py`: experimento real con varios procesos.
 - `grafica.svg`: gráfica generada con los datos del examen.
 - `tests/test_tiempos.py`: pruebas con los números del examen.
+- `.github/workflows/tests.yml`: ejecución automática de las pruebas en GitHub.
 - `requirements.txt`: vacío, porque solo usa la librería estándar.
+- `LICENSE`: licencia MIT.
 - `README.md`: este documento.
 
 Equivalencias usadas (las del examen): 1 TB = 1.000.000 MB y 1 hora = 3.600 segundos.
 
+## Licencia
+
+Este proyecto se distribuye bajo la licencia MIT. Consulta el fichero [LICENSE](LICENSE).
+
 ## Autor
 
-**Guillermo Casado Diaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)
+**Guillermo Casado Díaz**, estudiante de Herramientas de Almacenamiento Big Data (2026-27)
 
 [LinkedIn](https://www.linkedin.com/in/guillermocasadodiaz)
